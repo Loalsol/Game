@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2535fjfkcd0p"]
+
+[ext_resource type="Script" uid="uid://hwiisiehaxnv" path="res://Scripts/Interact/box.gd" id="1_ll01r"]
+[ext_resource type="AudioStream" uid="uid://cvvg80tkbjh0q" path="res://addons/cogito/Assets/Audio/Kenney/Impacts/impactPlank_medium_003.ogg" id="2_7i1p4"]
+[ext_resource type="PackedScene" uid="uid://okxrp5q1u1ka" path="res://addons/cogito/Assets/Models/Kenney/Furniture/GLTF format/cardboardBoxClosed.glb" id="2_nsr3x"]
+[ext_resource type="Texture2D" uid="uid://xvn0elatew0k" path="res://addons/cogito/Assets/Graphics/Trash.png" id="2_r40cn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.35888672, 0.48364258, 0.32724)
+
+[node name="Item" type="RigidBody3D" unique_id=878216744]
+collision_layer = 6
+collision_mask = 3
+mass = 2.322
+script = ExtResource("1_ll01r")
+texture = ExtResource("2_r40cn")
+size = Vector2(90, 100)
+impulse = 20.0
+metadata/_custom_type_script = "uid://2gcv77y06je3"
+
+[node name="Fall" type="AudioStreamPlayer3D" parent="." unique_id=671705389]
+stream = ExtResource("2_7i1p4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1929315922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05852914, -0.25983894, -0.289115)
+shape = SubResource("BoxShape3D_lkp4n")
+
+[node name="cardboardBoxClosed" parent="." unique_id=227863867 instance=ExtResource("2_nsr3x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15216422, -0.51801765, -0.094275534)

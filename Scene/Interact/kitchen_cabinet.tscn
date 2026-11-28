@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://civthkpcogb83"]
+
+[ext_resource type="PackedScene" uid="uid://dj3jy1cbtxh8m" path="res://addons/cogito/Assets/Models/Kenney/Furniture/GLTF format/kitchenCabinet.glb" id="1_tef7v"]
+[ext_resource type="AudioStream" uid="uid://g8n7a73j5qqo" path="res://addons/cogito/Assets/Audio/Kenney/doorClose_4.ogg" id="2_la1mv"]
+[ext_resource type="Script" uid="uid://cs56e8f2ar2g6" path="res://Scripts/Interact/door.gd" id="2_m8wu2"]
+[ext_resource type="AudioStream" uid="uid://bipwc8kk30bub" path="res://addons/cogito/Assets/Audio/Kenney/doorOpen_1.ogg" id="3_m8wu2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.7421875, 0.51916504, 0.14929199)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ove58"]
+size = Vector3(0.77563477, 0.05444336, 0.809021)
+
+[sub_resource type="Animation" id="Animation_ove58"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("kitchenCabinet(Clone)/door:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("kitchenCabinet(Clone)/door:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("kitchenCabinet(Clone)/door:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_sa2jd"]
+resource_name = "action"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("kitchenCabinet(Clone)/door:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.16666667, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("kitchenCabinet(Clone)/door:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-1.5707964, -0.16666667, 0.2617994, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("kitchenCabinet(Clone)/door:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.16666667, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vfhtl"]
+_data = {
+&"RESET": SubResource("Animation_ove58"),
+&"action": SubResource("Animation_sa2jd")
+}
+
+[node name="kitchenCabinet" unique_id=1633026831 instance=ExtResource("1_tef7v")]
+
+[node name="Interact" type="StaticBody3D" parent="kitchenCabinet(Clone)/door" parent_id_path=PackedInt32Array(1715846844) index="0" unique_id=1236510024 node_paths=PackedStringArray("audio_close", "audio_open", "anim")]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("2_m8wu2")
+audio_close = NodePath("../../../Close")
+audio_open = NodePath("../../../Open")
+anim = NodePath("../../../AnimationPlayer")
+metadata/_custom_type_script = "uid://cs56e8f2ar2g6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="kitchenCabinet(Clone)/door/Interact" index="0" unique_id=1534747825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39873224, 0.2645874, -0.010789454)
+shape = SubResource("BoxShape3D_lkp4n")
+
+[node name="Close" type="AudioStreamPlayer3D" parent="." index="1" unique_id=267295592]
+stream = ExtResource("2_la1mv")
+
+[node name="Open" type="AudioStreamPlayer3D" parent="." index="2" unique_id=1438015265]
+stream = ExtResource("3_m8wu2")
+volume_db = 80.0
+max_db = 6.0
+max_distance = 104.36
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=279881561]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=235653816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4300537, 0.41333503, -0.46705925)
+shape = SubResource("BoxShape3D_ove58")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=595493532]
+libraries/ = SubResource("AnimationLibrary_vfhtl")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://3pq0x0rryb6y"]
+
+[ext_resource type="Script" uid="uid://b8rq6u0boq3bn" path="res://Scripts/Interact/fonarik.gd" id="1_e6m75"]
+[ext_resource type="PackedScene" uid="uid://b20abwaassucf" path="res://Model/Fonarik.glb" id="2_g4eq8"]
+[ext_resource type="AudioStream" uid="uid://c6ep078xmtg45" path="res://addons/cogito/Assets/Audio/Kenney/Impacts/impactPlank_medium_004.ogg" id="3_g4eq8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.18823242, 0.15924072, 0.34204102)
+
+[node name="Item" type="RigidBody3D" unique_id=1406073724]
+collision_layer = 6
+collision_mask = 2
+script = ExtResource("1_e6m75")
+impulse = 2.5
+metadata/_custom_type_script = "uid://2gcv77y06je3"
+
+[node name="Fonarik" parent="." unique_id=1845557875 instance=ExtResource("2_g4eq8")]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1843481721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010986328, 0.004486084, -0.123413086)
+shape = SubResource("BoxShape3D_lkp4n")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1103842518]
+light_color = Color(0.955, 1, 0.7, 1)
+light_energy = 5.136
+light_size = 0.034
+spot_range = 597.681
+spot_angle = 20.335655
+
+[node name="Fall" type="AudioStreamPlayer3D" parent="." unique_id=1705003683]
+stream = ExtResource("3_g4eq8")

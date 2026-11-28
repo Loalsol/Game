@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://mkf82km86cay"]
+
+[ext_resource type="Script" uid="uid://cws0xhecc4d7w" path="res://Scripts/Interact/console_pass.gd" id="1_2umf1"]
+[ext_resource type="PackedScene" uid="uid://v0ugidan8mr1" path="res://addons/cogito/Assets/Models/Kenney/SpaceInterior/GLTF format/KSI_console.glb" id="2_k50o3"]
+[ext_resource type="FontFile" uid="uid://cegps4iqpaxbv" path="res://addons/cogito/Assets/Fonts/Montserrat/Montserrat-ExtraLight.ttf" id="3_2umf1"]
+[ext_resource type="FontFile" uid="uid://duqsj5thl78na" path="res://addons/cogito/Assets/Fonts/Montserrat/Montserrat-Medium.ttf" id="3_k50o3"]
+[ext_resource type="AudioStream" uid="uid://bb4msh10jgao0" path="res://addons/cogito/Assets/Audio/Phazorknight/Cogito_QuestComplete.wav" id="5_2umf1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.7537842, 1, 1.4648438)
+
+[node name="St" type="StaticBody3D" unique_id=131599263]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_2umf1")
+metadata/_custom_type_script = "uid://dx350dyxgcc0l"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1620826781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28886855, 0.49188548, 0.4733646)
+shape = SubResource("BoxShape3D_lkp4n")
+
+[node name="KSI_console" parent="." unique_id=857520476 instance=ExtResource("2_k50o3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08605063, 0, 1.1979839)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1938666378]
+visible = false
+
+[node name="Password" type="Control" parent="CanvasLayer" unique_id=592613572]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.25300002
+anchor_right = 0.5
+anchor_bottom = 0.25300002
+offset_left = -274.0
+offset_top = 83.055984
+offset_right = 274.0
+offset_bottom = 237.05598
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Password" unique_id=879577420]
+layout_mode = 0
+offset_top = -90.0
+offset_right = 548.0
+offset_bottom = 251.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Password/VBoxContainer" unique_id=96679279]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_2umf1")
+theme_override_font_sizes/font_size = 70
+text = "Введи Пароль"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Password/VBoxContainer" unique_id=1315464652]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Password/VBoxContainer" unique_id=1959519053]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_k50o3")
+theme_override_font_sizes/font_size = 120
+
+[node name="CogitoQuestComplete" type="AudioStreamPlayer3D" parent="." unique_id=1955098334]
+stream = ExtResource("5_2umf1")

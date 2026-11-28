@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfet08h1ysh6y"]
+
+[ext_resource type="PackedScene" uid="uid://pleq387o2qsu" path="res://Scene/Interact/key.tscn" id="1_engxi"]
+[ext_resource type="PackedScene" uid="uid://ctcqc5dfdt3xo" path="res://Model/KeyRed.glb" id="2_xw3pf"]
+
+[node name="Key" unique_id=1873447324 instance=ExtResource("1_engxi")]
+sound = 10.0
+
+[node name="KeyRed" parent="." index="0" unique_id=1134886873 instance=ExtResource("2_xw3pf")]
+transform = Transform3D(-0.085, 0, -1.2834644e-08, 0, 0.085, 0, 1.2834644e-08, 0, -0.085, -0.036050662, 0.074291624, 0.030354068)

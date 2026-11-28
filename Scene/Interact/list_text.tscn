@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b1r5ycr8kuu7g"]
+
+[ext_resource type="PackedScene" uid="uid://poope81ttqrg" path="res://Scene/Interact/list.tscn" id="1_4xujm"]
+[ext_resource type="Script" uid="uid://2gcv77y06je3" path="res://Scripts/Core/item.gd" id="2_oid62"]
+[ext_resource type="Texture2D" uid="uid://c01ygfjdiujr6" path="res://addons/cogito/Assets/Graphics/ItemIcons/page_combined.png" id="3_0avdl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xujm"]
+size = Vector3(5.0446777, 0.11621094, 2.0360718)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lkp4n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xujm"]
+material = SubResource("StandardMaterial3D_lkp4n")
+size = Vector3(5, 1.9452515, 0.05126953)
+
+[node name="Item" unique_id=283115052 instance=ExtResource("1_4xujm")]
+script = ExtResource("2_oid62")
+texture = ExtResource("3_0avdl")
+size = Vector2(89, 110)
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=795943892]
+transform = Transform3D(0.16, 0, 0, 0, -7.450581e-09, -0.15999998, 0, 0.15999998, -7.450581e-09, -0.17938131, 0, -0.5643552)
+shape = SubResource("BoxShape3D_4xujm")
+
+[node name="MeshInstance3D" parent="." index="1" unique_id=861823625]
+transform = Transform3D(0.16, 0, 0, 0, 0.15999998, -7.450581e-09, 0, 7.450581e-09, 0.15999998, -0.17938131, 0, -0.56735516)
+mesh = SubResource("BoxMesh_4xujm")
+
+[node name="Label3D" parent="." index="2" unique_id=2033042954]
+transform = Transform3D(0.16, 0, 0, 0, 0.15999998, -7.450581e-09, 0, 7.450581e-09, 0.15999998, -0.5263813, 0, -0.56235516)
+text = "Сегодня переехать отсюда
+Вещи собраны 
+Улица Серая село Людина
+Дом 3"
+horizontal_alignment = 0

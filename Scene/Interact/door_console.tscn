@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cycd43uh5ugoc"]
+
+[ext_resource type="PackedScene" uid="uid://dgfl6g7jqjlwn" path="res://Scene/Interact/door.tscn" id="1_q60ef"]
+[ext_resource type="Script" uid="uid://dcefsqd0s5757" path="res://Scripts/Interact/console_door.gd" id="2_krxl4"]
+[ext_resource type="Script" uid="uid://b8mv2cu5n53je" path="res://Scripts/Interact/door_console.gd" id="2_txquq"]
+[ext_resource type="PackedScene" uid="uid://bx8tphcooltcj" path="res://addons/cogito/Assets/Models/Kenney/Furniture/GLTF format/doorwayFront.glb" id="3_txquq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gak7y"]
+size = Vector3(0.682991, 1.9101868, 0.058654785)
+
+[node name="Door" unique_id=833542968 instance=ExtResource("1_q60ef")]
+script = ExtResource("2_txquq")
+
+[node name="StaticBody3D" parent="." index="3" unique_id=952050897 node_paths=PackedStringArray("audio_close", "audio_open", "anim")]
+collision_layer = 3
+script = ExtResource("2_krxl4")
+audio_close = NodePath("../Close")
+audio_open = NodePath("../Open")
+anim = NodePath("../AnimationPlayer")
+is_open = false
+
+[node name="doorwayFront" parent="StaticBody3D" index="0" unique_id=319961790 instance=ExtResource("3_txquq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="1" unique_id=1551470778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44498825, 0.94059753, -0.00039672956)
+shape = SubResource("BoxShape3D_gak7y")

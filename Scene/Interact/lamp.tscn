@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b0uvn82c7glbn"]
+
+[ext_resource type="Script" uid="uid://cpfmxokv44sky" path="res://Scripts/Interact/lamp.gd" id="1_4hmgq"]
+[ext_resource type="AudioStream" uid="uid://b0sglvfq03ovp" path="res://addons/cogito/Assets/Audio/Kenney/Impacts/chipsCollide2.ogg" id="3_i5njm"]
+[ext_resource type="AudioStream" uid="uid://bh61qcygygxsq" path="res://addons/cogito/Assets/Audio/Kenney/Impacts/chipsCollide1.ogg" id="4_upx7q"]
+
+[node name="lamp" type="StaticBody3D" unique_id=193376507 node_paths=PackedStringArray("light")]
+script = ExtResource("1_4hmgq")
+light = NodePath("OmniLight3D")
+metadata/_custom_type_script = "uid://dx350dyxgcc0l"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2128409682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095701694, 1.3124695, -0.11122084)
+visible = false
+light_color = Color(0.9, 0.86849993, 0.63, 1)
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.299
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.505
+shadow_blur = 10.0
+
+[node name="OffAudio" type="AudioStreamPlayer3D" parent="." unique_id=1224631063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12972465, 1.7141478, -0.1353121)
+stream = ExtResource("3_i5njm")
+
+[node name="OnAudio" type="AudioStreamPlayer3D" parent="." unique_id=268997649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12972465, 1.7141478, -0.1353121)
+stream = ExtResource("4_upx7q")

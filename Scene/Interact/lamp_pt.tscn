@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c50tbn0w81m1m"]
+
+[ext_resource type="PackedScene" uid="uid://b0uvn82c7glbn" path="res://Scene/Interact/lamp.tscn" id="1_gqxxs"]
+[ext_resource type="PackedScene" uid="uid://sutia1bej2vw" path="res://addons/cogito/Assets/Models/Kenney/Furniture/GLTF format/ceilingFan.glb" id="2_x6fai"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.7718506, 0.11932373, 0.9250183)
+
+[node name="lamp" unique_id=193376507 instance=ExtResource("1_gqxxs")]
+collision_layer = 5
+
+[node name="ceilingFan" parent="." index="3" unique_id=1367967635 instance=ExtResource("2_x6fai")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19883947, 1.6585331, -0.1666516)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="4" unique_id=1005936039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18450928, 1.5362201, -0.12239191)
+shape = SubResource("BoxShape3D_lkp4n")

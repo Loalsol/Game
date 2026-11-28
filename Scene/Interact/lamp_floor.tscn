@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://db4qkgyu1wbn"]
+
+[ext_resource type="PackedScene" uid="uid://b0uvn82c7glbn" path="res://Scene/Interact/lamp.tscn" id="1_kmrfx"]
+[ext_resource type="PackedScene" uid="uid://dk7g745hbkyx1" path="res://addons/cogito/Assets/Models/Kenney/Furniture/GLTF format/lampRoundFloor.glb" id="2_87mke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkp4n"]
+size = Vector3(0.3183899, 0.65582275, 0.32937622)
+
+[node name="lamp" unique_id=193376507 instance=ExtResource("1_kmrfx")]
+collision_layer = 7
+collision_mask = 3
+
+[node name="lampRoundFloor" parent="." index="3" unique_id=1579734952 instance=ExtResource("2_87mke")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="4" unique_id=1013538463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12590027, 1.4108485, -0.1483612)
+shape = SubResource("BoxShape3D_lkp4n")

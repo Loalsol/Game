@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2ps6mep1xyud"]
+
+[ext_resource type="PackedScene" uid="uid://pleq387o2qsu" path="res://Scene/Interact/key.tscn" id="1_wunia"]
+[ext_resource type="PackedScene" uid="uid://ixj0x08i3d42" path="res://Model/Key.glb" id="2_7rv14"]
+
+[node name="Key" unique_id=1873447324 instance=ExtResource("1_wunia")]
+sound = 10.0
+
+[node name="Key" parent="." index="0" unique_id=747964311 instance=ExtResource("2_7rv14")]
+transform = Transform3D(-0.085, 0, -1.2834644e-08, 0, 0.085, 0, 1.2834644e-08, 0, -0.085, -0.036050662, 0.074291624, 0.030354068)

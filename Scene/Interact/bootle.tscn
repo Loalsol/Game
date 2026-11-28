@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://by6vvpbj5yrra"]
+
+[ext_resource type="Script" uid="uid://2gcv77y06je3" path="res://Scripts/Core/item.gd" id="1_e2dhr"]
+[ext_resource type="PackedScene" uid="uid://cl52mmr5nr5qr" path="res://addons/cogito/Assets/Models/Bottle-col.gltf" id="2_aepyo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lkp4n"]
+radius = 0.15957603
+
+[node name="Item" type="RigidBody3D" unique_id=2121789030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09384939, 0, -0.21732473)
+collision_layer = 6
+collision_mask = 2
+script = ExtResource("1_e2dhr")
+metadata/_custom_type_script = "uid://2gcv77y06je3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=536852408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07758291, -0.11718163, -0.03435664)
+shape = SubResource("SphereShape3D_lkp4n")
+
+[node name="default" parent="." unique_id=1081975229 instance=ExtResource("2_aepyo")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)

@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://de1rs0nqta1kt"]
+
+[ext_resource type="Script" uid="uid://bxe3gkmrxemy6" path="res://Scripts/Interact/crowbar.gd" id="1_rv47a"]
+[ext_resource type="Texture2D" uid="uid://dgd5v02sty4cd" path="res://addons/cogito/Assets/Graphics/ItemIcons/Cogito_LockpickItem.png" id="2_jj0qb"]
+[ext_resource type="PackedScene" uid="uid://ckeoxaxq8y8jn" path="res://Assets/Models/crowbar.glb" id="2_mtvmn"]
+[ext_resource type="AudioStream" uid="uid://detscf3hdspux" path="res://Assets/Audio/Crowbar.mp3" id="3_jj0qb"]
+[ext_resource type="AudioStream" uid="uid://ocm2blyfthyq" path="res://addons/cogito/Assets/Audio/Kenney/woosh1.ogg" id="4_bd2wg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jj0qb"]
+size = Vector3(0.07683563, 0.88183594, 0.19911194)
+
+[sub_resource type="Animation" id="Animation_81630"]
+resource_name = "Hit"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0.098703146, -0.25, 0, 0.25, 0, 0.099, -0.25, 0, 0.25, 0, 0.099, -0.25, 0, 0.25, 0, 0.098703146, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(-0.14812478, -0.25, 0, 0.25, 0, -0.048, -0.25, 0, 0.25, 0, -0.265, -0.25, 0, 0.25, 0, -0.14812478, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(-0.26422083, -0.25, 0, 0.25, 0, -0.264, -0.25, 0, 0.25, 0, -0.264, -0.25, 0, 0.25, 0, -0.26422083, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape3D:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.16580628, -0.25, 0, 0.25, 0, -0.45029494, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CollisionShape3D:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CollisionShape3D:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.2, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_72xuq"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.098703146, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.14812478, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.26422083, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape3D:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CollisionShape3D:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CollisionShape3D:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivv4g"]
+_data = {
+&"Hit": SubResource("Animation_81630"),
+&"RESET": SubResource("Animation_72xuq")
+}
+
+[node name="Item" type="RigidBody3D" unique_id=635201872]
+collision_layer = 6
+collision_mask = 2
+mass = 2.336
+script = ExtResource("1_rv47a")
+texture = ExtResource("2_jj0qb")
+size = Vector2(104, 104)
+impulse = 3.0
+sound = 30.0
+metadata/_custom_type_script = "uid://2gcv77y06je3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=664051722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.098703146, -0.14812478, -0.26422083)
+shape = SubResource("BoxShape3D_jj0qb")
+
+[node name="Sketchfab_Scene" parent="CollisionShape3D" unique_id=2090130753 instance=ExtResource("2_mtvmn")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.011831433, -0.0048030615, 0.060892254)
+
+[node name="Fall" type="AudioStreamPlayer3D" parent="." unique_id=377046079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13954967, -0.3523206, -0.117896676)
+stream = ExtResource("3_jj0qb")
+
+[node name="Hit" type="AudioStreamPlayer3D" parent="." unique_id=2037215280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13954967, -0.3523206, -0.117896676)
+stream = ExtResource("4_bd2wg")
+pitch_scale = 0.46
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1074434578]
+libraries/ = SubResource("AnimationLibrary_ivv4g")
